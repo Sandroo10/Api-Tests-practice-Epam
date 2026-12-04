@@ -26,15 +26,23 @@ Token is obtained once and reused for authenticated update/delete and cleanup. E
 
 ## Debug with Postman
 
-1. Create a Postman environment with `baseUrl` set to `https://restful-booker.herokuapp.com`.
-2. Send POST `{{baseUrl}}/auth`, with JSON `{ "username": "admin", "password": "password123" }`. Set `Content-Type: application/json` and save the response token in the environment.
-3. Send POST `{{baseUrl}}/booking` using a payload from `data/booking.data.js` (replace the generated name with a unique test name). Save the returned `bookingid` as `bookingId`.
-4. GET `{{baseUrl}}/booking/{{bookingId}}` and compare the body with the request.
-5. PUT the same URL with the complete updated JSON body and header `Cookie: token={{token}}`. GET again to confirm persistence.
-6. DELETE the same URL with that cookie. Confirm status 201; GET again should return 404. Only delete the booking you created.
+### Manual API verification checklist
+
+- [x] Configure a Postman environment with `baseUrl` set to `https://restful-booker.herokuapp.com`.
+- [x] Generate an authentication token using `POST /auth` and store it as an environment variable.
+- [x] Create a booking using `POST /booking` and save the returned booking ID.
+- [x] Retrieve the created booking using `GET /booking/:id` and validate the response body.
+- [x] Update the booking using `PUT /booking/:id` with the authentication token.
+- [x] Retrieve the updated booking to confirm data persistence.
+- [x] Delete the booking using `DELETE /booking/:id` with the authentication token.
+- [x] Verify that retrieving the deleted booking returns `404 Not Found`.
+- [x] Verify expected HTTP status codes.
+- [x] Verify response headers and Content-Type.
+- [x] Verify response body structure and values.
+- [x] Verify authentication token and booking ID reuse.
 
 ## References
 
-- https://restful-booker.herokuapp.com/apidoc/index.html
-- https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
-- https://nodejs.org/api/test.html
+- [Restful Booker API Documentation](https://restful-booker.herokuapp.com/apidoc/index.html)
+- [JavaScript Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
+- [Node.js Test Runner](https://nodejs.org/api/test.html)
