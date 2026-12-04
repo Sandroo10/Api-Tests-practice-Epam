@@ -1,0 +1,8 @@
+{
+  "name": "restful-booker-api-tests",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test tests/booking.test.js", "test:api": "node --test tests/booking.test.js" }
+}
